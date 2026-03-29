@@ -1,0 +1,75 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# =========================
+# Virtual Environment
+# =========================
+venv/
+env/
+.venv/
+ENV/
+
+# =========================
+# Jupyter Notebook
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Data (VERY IMPORTANT)
+# =========================
+data/raw/
+data/processed/
+*.csv
+*.tsv
+*.json
+
+# =========================
+# PAN Dataset (Large files)
+# =========================
+pan-plagiarism-corpus-2011/
+*.rar
+*.zip
+
+# =========================
+# Model files
+# =========================
+models/
+*.pt
+*.bin
+
+# =========================
+# Logs & outputs
+# =========================
+logs/
+*.log
+results/
+*.png
+*.jpg
+
+# =========================
+# Streamlit
+# =========================
+.streamlit/
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# =========================
+# OS files
+# =========================
+Thumbs.db
