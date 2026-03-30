@@ -1,48 +1,123 @@
 import pandas as pd
 import numpy as np
-from sentence_transformers import SentenceTransformer
+import re
+from sentence_transformers import SentenceTransformer, util
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 
-# 🔹 Load dataset
-df = pd.read_csv("pan_dataset_balanced.csv")
+# =========================
+# 🔹 Load Dataset
+# =========================
+df = pd.read_csv("pan_span_dataset_balanced.csv")
 
 print("Dataset shape:", df.shape)
+print("\nLabel distribution:\n", df['label'].value_counts())
 
-# 🔹 Load SBERT model
-model = SentenceTransformer('all-MiniLM-L6-v2')
+# =========================
+# 🔹 Train-Test Split
+# =========================
+train_df, test_df = train_test_split(df, test_size=0.2, random_state=42)
 
-# 🔹 Convert text → embeddings
-print("\nGenerating embeddings...")
+# =========================
+# 🔥 Better SBERT Model
+# =========================
+model = SentenceTransformer('all-mpnet-base-v2')
 
-embeddings_1 = model.encode(df['text1'].tolist(), show_progress_bar=True)
-embeddings_2 = model.encode(df['text2'].tolist(), show_progress_bar=True)
+# =========================
+# 🔥 Better Sentence Splitter
+# =========================
+def split_sentences(text):
+    sentences = re.split(r'[.!?]', str(text))
+    sentences = [s.strip() for s in sentences if len(s.strip()) > 20]
+    return sentences[:5]  # limit to first 5
 
-# 🔹 Combine embeddings (difference + element-wise multiply)
-X = np.concatenate([
-    np.abs(embeddings_1 - embeddings_2),
-    embeddings_1 * embeddings_2
-], axis=1)
+# =========================
+# 🔥 Improved Similarity Function
+# =========================
+def max_sentence_similarity(text1, text2):
+    sents1 = split_sentences(text1)
+    sents2 = split_sentences(text2)
 
-y = df['label'].values
+    if not sents1 or not sents2:
+        return 0
 
-# 🔹 Train-test split
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
+    emb1 = model.encode(sents1)
+    emb2 = model.encode(sents2)
 
-# 🔹 Train classifier
-print("\nTraining model...")
+    sim_matrix = util.cos_sim(emb1, emb2)
 
-clf = LogisticRegression(max_iter=1000)
-clf.fit(X_train, y_train)
+    # 🔥 average of best matches (more stable than max)
+    top_scores = sim_matrix.max(axis=1).values
+    return top_scores.mean().item()
 
-# 🔹 Predictions
-y_pred = clf.predict(X_test)
+# =========================
+# 🔹 Compute Similarities
+# =========================
+print("\nComputing similarities...")
 
-# 🔹 Evaluation
-print("\nEvaluation Results:")
+train_sim = np.array([
+    max_sentence_similarity(t1, t2)
+    for t1, t2 in zip(train_df['text1'], train_df['text2'])
+])
+
+test_sim = np.array([
+    max_sentence_similarity(t1, t2)
+    for t1, t2 in zip(test_df['text1'], test_df['text2'])
+])
+
+# 🔥 Normalize to [0,1]
+train_sim = (train_sim + 1) / 2
+test_sim = (test_sim + 1) / 2
+
+y_train = train_df['label'].values
+y_test = test_df['label'].values
+
+# =========================
+# 🔍 Debug Similarity Stats
+# =========================
+print("\nSimilarity Stats:")
+print("Min:", np.min(train_sim))
+print("Max:", np.max(train_sim))
+print("Mean:", np.mean(train_sim))
+
+# =========================
+# 🔥 Threshold Tuning
+# =========================
+print("\nFinding best threshold...")
+
+best_acc = 0
+best_threshold = 0
+
+for t in np.arange(0.4, 0.8, 0.02):
+    preds = (train_sim > t).astype(int)
+    acc = accuracy_score(y_train, preds)
+
+    print(f"Threshold {t:.2f} → Accuracy {acc:.4f}")
+
+    if acc > best_acc:
+        best_acc = acc
+        best_threshold = t
+
+print(f"\nBest threshold: {best_threshold:.2f}")
+
+# =========================
+# 🔥 Final Evaluation
+# =========================
+y_pred = (test_sim > best_threshold).astype(int)
+
+print("\n📊 Final Evaluation:")
 print("Accuracy:", accuracy_score(y_test, y_pred))
+
 print("\nClassification Report:\n")
 print(classification_report(y_test, y_pred))
+
+# =========================
+# 🔹 Save Predictions
+# =========================
+results_df = test_df.copy()
+results_df["similarity"] = test_sim
+results_df["prediction"] = y_pred
+
+results_df.to_csv("model_predictions_advanced.csv", index=False)
+
+print("\n📁 Predictions saved to model_predictions_advanced.csv")
