@@ -11,7 +11,7 @@ BASE_DIRS = [
     "Data/Raw/pan-plagiarism-corpus-2011-part2/external-detection-corpus"
 ]
 
-MAX_FILES = 2000  # adjust if needed
+MAX_FILES = 5000  # adjust if needed
 
 data = []
 
@@ -131,7 +131,7 @@ def process_xml(xml_path, source_files):
 
             count += 1
 
-        if count >= 2:
+        if count >= 4:
             break
 
 # =========================
