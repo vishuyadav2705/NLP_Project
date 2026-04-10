@@ -1,0 +1,13 @@
+flowchart LR
+    A[XML Suspicious File] --> B[Extract Plagiarism Features]
+    B --> C[Read Source Reference]
+    C --> D[Slice Source Span]
+    B --> E[Slice Suspicious Span]
+    D --> F[Positive Pair label=1]
+    E --> F
+    G[Semantic Candidate Pool] --> H[Hard Negative Pair label=0]
+    E --> H
+    F --> I[Combined Dataset]
+    H --> I
+    I --> J[Undersampling Balance]
+    J --> K[pan_span_dataset_balanced.csv]

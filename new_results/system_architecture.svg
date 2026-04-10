@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <style>
+      .title { font: 700 28px Arial, Helvetica, sans-serif; fill: #182c34; }
+      .label { font: 600 18px Arial, Helvetica, sans-serif; fill: #182c34; }
+      .small { font: 500 15px Arial, Helvetica, sans-serif; fill: #4f6b73; }
+      .node { fill: #ffffff; stroke: #c9d7db; stroke-width: 2; }
+      .purple { fill: #f5f0ff; stroke: #6231a1; stroke-width: 2.4; }
+      .green { fill: #eef8f6; stroke: #169c89; stroke-width: 2.4; }
+      .orange { fill: #fff1ed; stroke: #ef8a62; stroke-width: 2.4; }
+      .soft { fill: #f8fbfb; }
+      .arrow { stroke: #6a7f86; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6a7f86"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="70" y="60" class="title">Implemented Architecture</text>
+  <text x="70" y="88" class="small">The upgraded repo now includes hard-negative mining, contrastive fine-tuning, adaptive classification, and evidence-aware inference.</text>
+
+  <rect x="70" y="170" width="200" height="88" rx="22" class="node soft"/>
+  <text x="170" y="206" text-anchor="middle" class="label">PAN XML + TXT</text>
+  <text x="170" y="230" text-anchor="middle" class="small">Source corpus</text>
+
+  <rect x="320" y="150" width="220" height="92" rx="22" class="node"/>
+  <text x="430" y="186" text-anchor="middle" class="label">Data/preprocess.py</text>
+  <text x="430" y="212" text-anchor="middle" class="small">Span extraction + balancing</text>
+
+  <rect x="320" y="286" width="220" height="92" rx="22" class="node"/>
+  <text x="430" y="322" text-anchor="middle" class="label">Balanced CSV</text>
+  <text x="430" y="348" text-anchor="middle" class="small">Span pair dataset</text>
+
+  <rect x="610" y="120" width="220" height="90" rx="22" class="node orange"/>
+  <text x="720" y="156" text-anchor="middle" class="label">Hard Negative</text>
+  <text x="720" y="181" text-anchor="middle" class="label">Mining</text>
+
+  <rect x="610" y="250" width="220" height="90" rx="22" class="node green"/>
+  <text x="720" y="286" text-anchor="middle" class="label">Contrastive</text>
+  <text x="720" y="311" text-anchor="middle" class="label">Training</text>
+
+  <rect x="610" y="380" width="220" height="90" rx="22" class="node purple"/>
+  <text x="720" y="416" text-anchor="middle" class="label">Fine-Tuned SBERT</text>
+  <text x="720" y="441" text-anchor="middle" class="small">artifacts/contrastive_model</text>
+
+  <rect x="900" y="170" width="230" height="92" rx="22" class="node"/>
+  <text x="1015" y="206" text-anchor="middle" class="label">Alignment-Aware</text>
+  <text x="1015" y="231" text-anchor="middle" class="label">Feature Extraction</text>
+
+  <rect x="900" y="320" width="230" height="92" rx="22" class="node purple"/>
+  <text x="1015" y="356" text-anchor="middle" class="label">Adaptive Classifier</text>
+  <text x="1015" y="381" text-anchor="middle" class="small">Probability-based decision</text>
+
+  <rect x="900" y="490" width="130" height="86" rx="22" class="node purple"/>
+  <text x="965" y="526" text-anchor="middle" class="label">FastAPI</text>
+  <text x="965" y="550" text-anchor="middle" class="small">Inference</text>
+
+  <rect x="1060" y="490" width="120" height="86" rx="22" class="node purple"/>
+  <text x="1120" y="526" text-anchor="middle" class="label">UI</text>
+  <text x="1120" y="550" text-anchor="middle" class="small">Frontend</text>
+
+  <rect x="965" y="630" width="180" height="82" rx="22" class="node soft"/>
+  <text x="1055" y="664" text-anchor="middle" class="label">Prediction +</text>
+  <text x="1055" y="688" text-anchor="middle" class="label">Evidence</text>
+
+  <path d="M 270 214 L 320 196" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 430 242 L 430 286" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 540 332 C 575 332, 575 165, 610 165" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 540 332 L 610 295" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 720 210 L 720 250" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 720 340 L 720 380" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 830 425 C 865 425, 865 216, 900 216" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 540 332 C 720 332, 770 216, 900 216" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 1015 262 L 1015 320" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 1015 412 C 1015 450, 980 458, 965 490" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 1015 412 C 1060 430, 1100 455, 1120 490" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 965 576 C 965 605, 995 612, 1018 630" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M 1120 576 C 1120 602, 1094 610, 1080 630" class="arrow" marker-end="url(#arrowhead)"/>
+</svg>

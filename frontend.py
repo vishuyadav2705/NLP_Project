@@ -256,8 +256,15 @@ st.markdown(
             border-radius: 18px;
             border: 1px solid rgba(19, 37, 45, 0.12);
             background: rgba(255, 255, 255, 0.88);
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
             font-size: 1rem;
             line-height: 1.6;
+        }
+
+        .stTextArea textarea::placeholder {
+            color: rgba(0, 0, 0, 0.62) !important;
+            -webkit-text-fill-color: rgba(0, 0, 0, 0.62) !important;
         }
 
         .stButton > button {

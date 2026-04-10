@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <style>
+      .title { font: 700 28px Arial, Helvetica, sans-serif; fill: #182c34; }
+      .label { font: 600 18px Arial, Helvetica, sans-serif; fill: #182c34; }
+      .small { font: 500 15px Arial, Helvetica, sans-serif; fill: #4f6b73; }
+      .node { fill: #ffffff; stroke: #c9d7db; stroke-width: 2; }
+      .positive { fill: #eef8f6; stroke: #169c89; stroke-width: 2.4; }
+      .negative { fill: #fff1ed; stroke: #ef8a62; stroke-width: 2.4; }
+      .target { fill: #f5f0ff; stroke: #6231a1; stroke-width: 2.4; }
+      .arrow { stroke: #6a7f86; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrowhead2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6a7f86"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="70" y="60" class="title">Implemented Data Preparation Flow</text>
+  <text x="70" y="88" class="small">Negative sampling is upgraded from random chunks to a semantic candidate pool for hard-negative mining.</text>
+
+  <rect x="80" y="250" width="200" height="88" rx="22" class="node"/>
+  <text x="180" y="286" text-anchor="middle" class="label">XML Suspicious</text>
+  <text x="180" y="310" text-anchor="middle" class="label">File</text>
+
+  <rect x="320" y="250" width="210" height="88" rx="22" class="node"/>
+  <text x="425" y="286" text-anchor="middle" class="label">Extract Plagiarism</text>
+  <text x="425" y="310" text-anchor="middle" class="label">Features</text>
+
+  <rect x="590" y="150" width="200" height="84" rx="22" class="node"/>
+  <text x="690" y="185" text-anchor="middle" class="label">Slice Source</text>
+  <text x="690" y="209" text-anchor="middle" class="label">Span</text>
+
+  <rect x="590" y="265" width="200" height="84" rx="22" class="node"/>
+  <text x="690" y="300" text-anchor="middle" class="label">Slice Suspicious</text>
+  <text x="690" y="324" text-anchor="middle" class="label">Span</text>
+
+  <rect x="590" y="390" width="200" height="84" rx="22" class="node orange"/>
+  <text x="690" y="425" text-anchor="middle" class="label">Semantic</text>
+  <text x="690" y="449" text-anchor="middle" class="label">Candidate Pool</text>
+
+  <rect x="860" y="150" width="220" height="84" rx="22" class="positive"/>
+  <text x="970" y="185" text-anchor="middle" class="label">Positive Pair</text>
+  <text x="970" y="209" text-anchor="middle" class="small">source span + suspicious span</text>
+
+  <rect x="860" y="390" width="220" height="84" rx="22" class="negative"/>
+  <text x="970" y="425" text-anchor="middle" class="label">Hard Negative Pair</text>
+  <text x="970" y="449" text-anchor="middle" class="small">difficult non-plagiarized match</text>
+
+  <rect x="480" y="575" width="230" height="84" rx="22" class="node"/>
+  <text x="595" y="610" text-anchor="middle" class="label">Combined Training Set</text>
+  <text x="595" y="634" text-anchor="middle" class="small">Positive + hard negative pairs</text>
+
+  <rect x="770" y="575" width="180" height="84" rx="22" class="node"/>
+  <text x="860" y="610" text-anchor="middle" class="label">Class Balance</text>
+  <text x="860" y="634" text-anchor="middle" class="small">Undersampling</text>
+
+  <rect x="1000" y="575" width="140" height="84" rx="22" class="target"/>
+  <text x="1070" y="610" text-anchor="middle" class="label">Balanced</text>
+  <text x="1070" y="634" text-anchor="middle" class="label">CSV</text>
+
+  <path d="M 280 294 L 320 294" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 530 294 C 560 294, 560 192, 590 192" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 530 294 L 590 307" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 530 294 C 560 294, 560 432, 590 432" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 790 192 L 860 192" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 790 307 C 835 307, 835 212, 860 212" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 790 307 C 835 307, 835 432, 860 432" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 790 432 L 860 432" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 970 234 C 970 330, 700 330, 640 575" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 970 474 C 970 530, 760 540, 650 575" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 710 617 L 770 617" class="arrow" marker-end="url(#arrowhead2)"/>
+  <path d="M 950 617 L 1000 617" class="arrow" marker-end="url(#arrowhead2)"/>
+</svg>

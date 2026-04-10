@@ -1,0 +1,305 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{svg}
+
+\definecolor{accent}{RGB}{98,49,161}
+\definecolor{softblue}{RGB}{63,124,172}
+\definecolor{softorange}{RGB}{239,138,98}
+\definecolor{darktext}{RGB}{24,44,52}
+\definecolor{codebg}{RGB}{247,250,250}
+
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{normal text}{fg=darktext,bg=white}
+\setbeamercolor{block title}{fg=black,bg=white}
+\setbeamercolor{block body}{fg=darktext,bg=white}
+\setbeamercolor{alertblock title}{fg=black,bg=white}
+\setbeamercolor{alertblock body}{fg=darktext,bg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{itemize item}{\color{accent}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{accent}$\bullet$}
+
+\setbeamerfont{title}{size=\Huge,series=\bfseries}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{date}{size=\small}
+
+\addtobeamertemplate{frametitle}{}{\vspace{0.25cm}}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{accent},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+\title{AI-Based Paraphrase Plagiarism Detection}
+\subtitle{Survey, Implementation, Analysis, and Innovation}
+\author{Vishavjeet Yadav \\ 23BDS068}
+\institute{NLP Project}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \vspace{0.9cm}
+  {\usebeamerfont{title}\color{black}\inserttitle\par}
+  \vspace{0.25cm}
+  {\usebeamerfont{subtitle}\color{darktext}\insertsubtitle\par}
+  \vfill
+  \begin{beamercolorbox}[wd=\paperwidth,sep=0.45cm,left]{normal text}
+    \colorbox{accent}{
+      \parbox{\dimexpr\paperwidth-1.8cm\relax}{
+        \vspace{0.15cm}
+        {\color{white}\usebeamerfont{author}\textbf{\insertauthor}\par}
+        {\color{white}\small \insertinstitute\par}
+        {\color{white}\small \insertdate\par}
+        \vspace{0.15cm}
+      }
+    }
+  \end{beamercolorbox}
+\end{frame}
+
+\begin{frame}[plain]{Presentation Roadmap}
+  \begin{itemize}
+    \item Survey of plagiarism detection methods and research gap
+    \item What the current codebase actually implements
+    \item System architecture, components, and Mermaid diagrams
+    \item Quantitative analysis from the generated project artifacts
+    \item Honest innovation claim and next-step roadmap
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Problem Motivation}
+  \begin{itemize}
+    \item Traditional plagiarism detectors rely on lexical overlap such as n-grams, TF-IDF, and fingerprints.
+    \item Those methods break when a document is paraphrased, reordered, or rewritten while preserving meaning.
+    \item Transformer sentence embeddings allow semantic comparison beyond surface-form overlap.
+    \item This project studies the gap between the \textbf{survey proposal} and the \textbf{actual implementation} in the repository.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Survey Timeline}
+  \small
+  \begin{tabular}{>{\RaggedRight\arraybackslash}p{2.7cm} >{\RaggedRight\arraybackslash}p{3.2cm} >{\RaggedRight\arraybackslash}p{3.2cm} >{\RaggedRight\arraybackslash}p{3.8cm}}
+    \toprule
+    Period & Method family & Strength & Limitation \\
+    \midrule
+    Early era & TF-IDF, n-grams, overlap & Fast and transparent & Weak on paraphrasing \\
+    Embedding era & Word2Vec, GloVe & Better lexical semantics & Weak sentence meaning \\
+    Transformer era & BERT, SBERT, sentence-transformers & Strong semantic similarity & Often threshold-based and sentence-level \\
+    Current upgraded repo & Contrastive + adaptive semantic detection & Fine-grained alignment and learned decision rule & Needs full-scale retraining for final benchmarking \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[plain]{Research Gap Identified in the Survey}
+  \begin{itemize}
+    \item \textbf{Lack of span-level supervision:} most practical systems compare documents or a few split sentences.
+    \item \textbf{Weak negative sampling:} random negatives do not teach difficult semantic boundaries.
+    \item \textbf{Static decision boundaries:} a fixed threshold does not adapt to changing similarity distributions.
+    \item \textbf{Limited alignment modeling:} similarity is computed, but structural correspondence is not learned explicitly.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{What the Current Codebase Now Does}
+  \begin{block}{Four-layer pipeline}
+    \begin{enumerate}
+      \item \textbf{Dataset construction:} \texttt{Data/preprocess.py} extracts PAN plagiarism spans from XML offsets and builds balanced positive/negative pairs.
+      \item \textbf{Contrastive fine-tuning:} \texttt{train\_contrastive.py} mines hard negatives and fine-tunes a sentence-transformer on span pairs.
+      \item \textbf{Adaptive inference:} alignment-aware features feed an adaptive classifier instead of relying only on a static threshold.
+      \item \textbf{Deployment:} \texttt{api.py} and \texttt{frontend.py} return a verdict, confidence score, and matched sentence evidence.
+    \end{enumerate}
+  \end{block}
+  \vspace{0.2cm}
+  \begin{alertblock}{Status}
+    The missing pieces from the survey have now been implemented in code: hard-negative mining, contrastive training, adaptive classification, and alignment-aware evidence extraction.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[plain]{Implementation Details}
+  \begin{itemize}
+    \item Backbone model: \texttt{SentenceTransformer('all-mpnet-base-v2')}
+    \item New shared core: \texttt{plagiarism\_core.py}
+    \item New training entrypoint: \texttt{train\_contrastive.py}
+    \item Contrastive objective: positive and hard-negative span pairs
+    \item Span-level similarity function:
+    \[
+      \mathrm{sim}(u,v)=\frac{u \cdot v}{\lVert u \rVert \lVert v \rVert}
+    \]
+    \item Hard negatives are mined by ranking non-plagiarized pairs by semantic similarity.
+    \item Inference now supports:
+    \begin{itemize}
+      \item alignment-aware features
+      \item adaptive probability thresholding
+      \item richer matched-sentence evidence
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Mermaid Diagram: System Architecture}
+  \centering
+  \includesvg[width=0.96\linewidth]{system_architecture}
+\end{frame}
+
+\begin{frame}[plain]{Mermaid Diagram: Data Preparation Flow}
+  \centering
+  \includesvg[width=0.96\linewidth]{data_preparation_flow}
+\end{frame}
+
+\begin{frame}[plain]{Dataset Analysis}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{itemize}
+      \item Total balanced rows: \textbf{20,176}
+      \item Label 0 rows: \textbf{10,088}
+      \item Label 1 rows: \textbf{10,088}
+      \item \texttt{text1} mean length: \textbf{3719.02}
+      \item \texttt{text2} mean length: \textbf{3633.34}
+      \item Median lengths are much smaller than means, which shows a strong long-tail effect.
+    \end{itemize}
+    \column{0.52\textwidth}
+    \includegraphics[width=\linewidth]{dataset_label_distribution.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]{Span Length Distribution}
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+    \begin{itemize}
+      \item Extracted spans vary widely in size.
+      \item 95th percentile lengths exceed \textbf{19k--21k characters}.
+      \item This helps explain the inference shortcut of using only the first five filtered sentences.
+    \end{itemize}
+    \column{0.54\textwidth}
+    \includegraphics[width=\linewidth]{span_length_distribution.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]{Model Performance Summary}
+  \begin{columns}[T]
+    \column{0.45\textwidth}
+    \begin{block}{Metrics from \texttt{model\_predictions\_advanced.csv}}
+      \begin{itemize}
+        \item Evaluated rows: \textbf{4,036}
+        \item Accuracy: \textbf{0.9058}
+        \item Precision: \textbf{0.9170}
+        \item Recall: \textbf{0.8966}
+        \item F1 score: \textbf{0.9067}
+      \end{itemize}
+    \end{block}
+    \column{0.55\textwidth}
+    \includegraphics[width=\linewidth]{confusion_matrix.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]{Similarity and Threshold Behavior}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \includegraphics[width=\linewidth]{similarity_distribution.png}
+    \vspace{0.1cm}
+    \scriptsize Positive and negative classes separate well, but overlap near 0.65--0.67.
+    \column{0.5\textwidth}
+    \includegraphics[width=\linewidth]{threshold_sweep.png}
+    \vspace{0.1cm}
+    \scriptsize Accuracy peaks around \textbf{0.66}, very close to the deployed threshold of \textbf{0.65}.
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]{Innovation Aspect}
+  \begin{block}{Current innovation}
+    The strongest contribution is now a combination of \textbf{system integration + implemented research upgrades}.
+  \end{block}
+  \begin{itemize}
+    \item PAN span extraction from XML offsets
+    \item Hard-negative mining for difficult non-plagiarized pairs
+    \item Contrastive fine-tuning over span pairs
+    \item Alignment-aware feature extraction
+    \item Adaptive classifier instead of only one fixed threshold
+    \item Explainable API output with matched sentence evidence
+    \item Deployable FastAPI + Streamlit review workflow
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Proposal vs Implemented Status}
+  \small
+  \begin{tabular}{>{\RaggedRight\arraybackslash}p{3.4cm} >{\RaggedRight\arraybackslash}p{4.0cm} >{\RaggedRight\arraybackslash}p{4.2cm}}
+    \toprule
+    Category & Survey proposal & Current repo status \\
+    \midrule
+    Training objective & Contrastive learning & Implemented in \texttt{train\_contrastive.py} \\
+    Negative mining & Hard negatives & Implemented through semantic pair ranking \\
+    Granularity & Span-level learning & Implemented on PAN span pairs \\
+    Decision rule & Adaptive learned boundary & Implemented via adaptive classifier bundle \\
+    Explainability & Fine-grained semantic matching & Implemented with alignment-aware evidence \\
+    Deployability & Practical review system & Implemented \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[plain]{Honest Project Positioning}
+  \begin{alertblock}{Best defensible claim}
+    This project now contributes a practical semantic plagiarism-detection system that combines PAN span extraction, contrastive fine-tuning, hard-negative mining, adaptive classification, and interpretable sentence-level evidence in a deployable API/UI workflow.
+  \end{alertblock}
+  \vspace{0.2cm}
+  \begin{itemize}
+    \item It is strong as an applied NLP system.
+    \item The next step is full-scale retraining and benchmarking rather than missing implementation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Next Steps}
+  \begin{enumerate}
+    \item Train the new contrastive pipeline on a larger budget than the current smoke implementation
+    \item Benchmark baseline vs fine-tuned model on the full held-out split
+    \item Compare static-threshold inference against adaptive classifier inference
+    \item Run ablations for hard-negative mining, sentence limit, and alignment features
+    \item Add a full evaluation table to the final report and survey paper
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[plain]{Conclusion}
+  \begin{itemize}
+    \item The survey identifies a clear research gap around span-level learning, hard negatives, and adaptive alignment.
+    \item The repository now contains code for those missing pieces: contrastive learning, hard-negative mining, adaptive decision logic, and alignment-aware evidence.
+    \item The baseline system already delivers \textbf{90.58\% accuracy} and \textbf{90.67\% F1}.
+    \item The next milestone is full-scale training and final benchmarking of the upgraded pipeline.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{References}
+  \scriptsize
+  \begin{thebibliography}{9}
+    \bibitem{reimers2019}
+    N. Reimers and I. Gurevych, ``Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,'' EMNLP, 2019.
+
+    \bibitem{devlin2019}
+    J. Devlin et al., ``BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,'' NAACL, 2019.
+
+    \bibitem{potthast}
+    M. Potthast et al., PAN plagiarism detection corpora and shared-task literature.
+
+    \bibitem{project}
+    Project artifacts analyzed from \texttt{pan\_span\_dataset\_balanced.csv}, \texttt{model\_predictions\_advanced.csv}, and the repository implementation.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}

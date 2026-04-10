@@ -1,0 +1,17 @@
+flowchart TB
+    A[PAN XML + TXT Corpus] --> B[Data/preprocess.py]
+    B --> C[Span Pair Dataset]
+    C --> D[Balanced CSV]
+
+    D --> E[Hard Negative Mining]
+    E --> F[Contrastive Training]
+    F --> G[Fine-Tuned SBERT Model]
+
+    D --> H[Alignment-Aware Feature Extraction]
+    G --> H
+    H --> I[Adaptive Classifier]
+
+    G --> J[api.py]
+    I --> J
+    J --> K[frontend.py]
+    J --> L[Prediction + Evidence]
